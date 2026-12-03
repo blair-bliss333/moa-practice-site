@@ -3,6 +3,11 @@
 const ARCHIVE = {
  "exhibitions": [
   {
+   "t": "HYBYCOZO: The Art of Light Forms",
+   "w": "Nov 19, 2026 to Feb 26, 2027",
+   "u": "/exhibitions/hybycozo/"
+  },
+  {
    "t": "VIEWFINDERS: A Colorado Photography Exhibition",
    "w": "Aug 14 to Oct 23, 2026",
    "u": "/exhibitions/viewfinders/"
