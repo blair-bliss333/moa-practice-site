@@ -1,9 +1,32 @@
 # Old moaonline.org addresses → their home on this site. Every row in tests/legacy-urls.csv needs a rule here.
 # Format: old-address  new-address  301
-/visit/                                       /visit.html                  301
-/faqs/                                        /visit.html                  301
-/tours/                                       /visit.html                  301
-/alice-the-cheshire-cat-by-harry-marinsky/    /artwork-cheshire-cat.html   301
-/2020-fall-diorama/                           /victorian-diorama.html      301
-/2021-summer-diorama/                         /victorian-diorama.html      301
-/2022-winter-diorama/                         /victorian-diorama.html      301
+/faqs/                                      /visit/#faq                                             301
+/tours/                                     /visit/#tours                                           301
+/permanent-collection/                      /collection/                                            301
+/alice-the-cheshire-cat-by-harry-marinsky/  /collection/alice-the-cheshire-cat-by-harry-marinsky/   301
+/victorian-diorama/                         /exhibitions/diorama/                                   301
+/2020-fall-diorama/                         /exhibitions/diorama/                                   301
+/2021-summer-diorama/                       /exhibitions/diorama/                                   301
+/2022-winter-diorama/                       /exhibitions/diorama/                                   301
+/viewfinders/                               /exhibitions/viewfinders/                               301
+/db2025/                                    /design-and-build/archive/2025/                         301
+/2025-competition-winners/                  /design-and-build/archive/2025/#competition             301
+/tessellation-chrysalis/                    /design-and-build/archive/2025/#chrysalis               301
+/tessellation-fractal-flow/                 /design-and-build/archive/2025/#fractal-flow            301
+/tessellation-sol-scopos/                   /design-and-build/archive/2025/#sol-scopos              301
+/tessellation-totems/                       /design-and-build/archive/2025/#totems                  301
+/tessellation-unfolding-symmetry/           /design-and-build/archive/2025/#unfolding-symmetry      301
+/tessellation-void/                         /design-and-build/archive/2025/#void                    301
+/mission-history/                           /about/                                                 301
+/history/                                   /about/                                                 301
+/moa-40th-anniversary-documentary/          /about/#documentary                                     301
+/wonderland/                                /events/past/wonderland/                                301
+
+# Practice-site addresses from before the folder move (Dec 3 2026), so links already shared keep working.
+/index-met.html                             /                                                       301
+/visit.html                                 /visit/                                                 301
+/collection.html                            /collection/                                            301
+/artwork-cheshire-cat.html                  /collection/alice-the-cheshire-cat-by-harry-marinsky/   301
+/event-wonderland.html                      /events/past/wonderland/                                301
+/victorian-diorama.html                     /exhibitions/diorama/                                   301
+/diorama.html                               /exhibitions/diorama/installation/                      301

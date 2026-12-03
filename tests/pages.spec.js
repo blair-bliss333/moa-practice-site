@@ -1,10 +1,16 @@
 // Every page in this folder gets the same checks, on a computer and on a phone.
-// A new page is checked automatically as soon as its .html file exists.
+// A new page is checked automatically as soon as its index.html file exists.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
-const PAGES = readdirSync(process.cwd()).filter(f => f.endsWith(".html")).sort();
+// Every page lives in its own folder as index.html (/visit/, /collection/...). Find them all.
+const SKIP = new Set(["node_modules", "tests", "test-results", "playwright-report", ".git", ".github"]);
+const findPages = (dir = "") => readdirSync(join(process.cwd(), dir), { withFileTypes: true }).flatMap(e =>
+  e.isDirectory() ? (SKIP.has(e.name) ? [] : findPages(join(dir, e.name)))
+  : e.name.endsWith(".html") ? ["/" + join(dir, e.name).split("\\").join("/").replace(/(^|\/)index\.html$/, "$1")] : []);
+const PAGES = findPages().sort();
 const CHECK_EXTERNAL = process.env.CHECK_EXTERNAL === "1";
 
 // Problems already in the draft design (see the file for each one). Only NEW problems fail.
@@ -29,7 +35,7 @@ for (const page of PAGES) {
         problems.push(`Console error: ${msg.text()}`);
       });
 
-      const res = await tab.goto(`/${page}`, { waitUntil: "load" });
+      const res = await tab.goto(page, { waitUntil: "load" });
       expect(res?.status(), `${page} should load`).toBeLessThan(400);
       await expect(tab).toHaveTitle(/\S/);
       await expect(tab.locator("header.site")).toBeVisible();
@@ -40,7 +46,7 @@ for (const page of PAGES) {
     });
 
     test("has no serious accessibility problems (WCAG 2.1 AA)", async ({ page: tab }) => {
-      await tab.goto(`/${page}`, { waitUntil: "load" });
+      await tab.goto(page, { waitUntil: "load" });
       const results = await new AxeBuilder({ page: tab })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
         .analyze();
@@ -59,7 +65,7 @@ for (const page of PAGES) {
 
     test("every link, image, stylesheet and script it uses works", async ({ page: tab, baseURL, request }, info) => {
       test.skip(info.project.name !== "desktop", "Links are the same on a phone; checked once on desktop.");
-      await tab.goto(`/${page}`, { waitUntil: "load" });
+      await tab.goto(page, { waitUntil: "load" });
       const origin = new URL(baseURL).origin;
       const found = await tab.evaluate(() => {
         const out = [];
@@ -101,10 +107,10 @@ for (const page of PAGES) {
   });
 }
 
-test("homepage shows upcoming events or the 'events on the way' note", async ({ page }) => {
-  await page.goto("/index.html", { waitUntil: "load" });
-  const events = page.locator("#events > *");
-  const empty = page.locator("#events-empty");
+test("homepage shows what's on, or the 'events on the way' note", async ({ page }) => {
+  await page.goto("/", { waitUntil: "load" });
+  const events = page.locator("#rail-on > *");
+  const empty = page.locator("#on-view-empty");
   const showing = (await events.count()) > 0 || (await empty.isVisible());
   expect(showing, "The What's On section is blank: no events and no fallback note").toBe(true);
 });

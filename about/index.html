@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About MOA: Mission and History | Museum of Outdoor Arts</title>
+<meta name="description" content="Founded in 1981 by John W. Madden Jr., Marjorie Madden and Cynthia Madden Leitner, the Museum of Outdoor Arts places site-specific sculpture across the Denver metro area and presents music, theater and dance at Marjorie Park and Fiddler's Green Amphitheatre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<!-- One About page carries mission and history (the old /about/, /mission-history/ and /history/ pages fold in here). -->
+<style>
+.mission{background:var(--teal);color:#fff;border-radius:22px;padding:48px;margin-top:18px}
+.mission .eyebrow{color:var(--gold-tint)}
+.mission p.big{font-size:clamp(26px,3.4vw,40px);line-height:1.15;margin:10px 0 18px;max-width:24ch}
+.mission p{margin:0;max-width:64ch;opacity:.95}
+.cols{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;margin-top:56px}
+.cols h2{font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin:0 0 14px}
+.cols p{margin:0 0 14px}
+.time{list-style:none;padding:0;margin:0;border-left:2px solid var(--gold)}
+.time li{position:relative;padding:0 0 18px 22px}
+.time li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.time b{display:block;color:var(--rust);font-size:14px;letter-spacing:.08em;font-weight:700}
+.time span{font-size:15.5px}
+.founder{display:flex;gap:16px;align-items:center;margin-top:24px;padding:18px}
+.founder img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.founder p{margin:0;font-size:15px;color:var(--muted)}
+.film{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+.player{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:var(--teal-deep)}
+.player img{width:100%;height:100%;object-fit:cover;opacity:.8}
+.player button{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:var(--rust);color:#fff;font-size:30px;cursor:pointer}
+.player button:hover{background:#8f4c24}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.film p{margin:0 0 12px}
+.film small{display:block;color:var(--muted);font-size:14.5px}
+.doors{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.doors a{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-decoration:none}
+.doors b{display:block;font-weight:500;font-size:17.5px}
+.doors span{color:var(--muted);font-size:15px}
+.doors a:hover b{text-decoration:underline}
+@media (max-width:980px){.cols,.film{grid-template-columns:1fr;gap:28px}.doors{grid-template-columns:1fr 1fr}.mission{padding:32px}}
+@media (max-width:640px){.doors{grid-template-columns:1fr}.mission{padding:28px 20px}}
+</style>
+</head>
+<body data-section="">
+<main id="content" class="wrap">
+  <div class="crumbs"><a href="/">Home</a> / About</div>
+  <div class="pagehead">
+    <div class="eyebrow">About MOA</div>
+    <h1>A museum without walls</h1>
+    <p class="lede">An interdisciplinary arts organization in Greenwood Village, Colorado, known as a pioneer in placing site-specific sculpture throughout Colorado.</p>
+  </div>
+
+  <section class="mission" aria-label="Mission">
+    <div class="eyebrow">Our mission</div>
+    <p class="big">Making art a part of everyday life.</p>
+    <p>MOA's outdoor collection fills office parks and botanical gardens, urban parks and dedicated sculpture gardens across the Denver metro area, mostly in Greenwood Village and Englewood. Alongside the art, MOA presents live music, theater and dance at Marjorie Park and Fiddler's Green Amphitheatre, and invests in young artists through its signature Design and Build program.</p>
+  </section>
+
+  <div class="cols">
+    <div>
+      <h2>Our history</h2>
+      <p>Developer John W. Madden Jr., Marjorie Madden and their daughter Cynthia Madden Leitner founded the Museum of Outdoor Arts in 1981, as a synthesis of fine art, architecture and landscape design woven into the community and the business environment. The concept of environmental synthesis won the American Institute of Architecture Award, and in 1982 the museum became a nonprofit organization.</p>
+      <p>To conserve and enhance the natural beauty of Greenwood Plaza, the original John Madden Company development on the high plain south of Denver, a one-percent-for-art program funded the purchase of art. Regional, national and international artists were commissioned to create site-specific pieces.</p>
+      <p>MOA opened with 19 works on display. Today the collection numbers <span class="tbc">MOA's pages say both "nearly 150" and "over 150"</span>, 85 of them in publicly accessible outdoor spaces.</p>
+      <p>From 2000 to 2022 MOA ran indoor galleries, studios and offices in the Englewood Civic Center, where several sculptures remain. In 2023 it moved home to its largest asset, Marjorie Park and Fiddler's Green Amphitheatre. MOA founded and owns the amphitheatre, which is operated through a partnership with AEG Presents.</p>
+      <p>Since 2025 MOA has also carried the Madden legacy forward at Madden Gallery in Palazzo Verdi, which John and Marjorie Madden founded in 2008.</p>
+
+      <div class="card founder">
+        <img src="https://moaonline.org/wp-content/uploads/2020/09/MOA-JohnMadden.jpeg" alt="John W. Madden Jr.">
+        <p><b style="color:var(--ink);font-weight:500">Remembering John W. Madden Jr.</b><br>Co-founder of the Museum of Outdoor Arts. <a href="https://moaonline.org/johnwmadden/" style="color:var(--teal)">Read his memorial page &rarr;</a></p>
+      </div>
+    </div>
+    <div>
+      <ol class="time" aria-label="MOA timeline">
+        <li><b>1981</b><span>MOA founded, with 19 works on display</span></li>
+        <li><b>1982</b><span>Established as a nonprofit organization</span></li>
+        <li><b>1993</b><span>Earliest Design and Build year in the film archive</span></li>
+        <li><b>2000</b><span>Indoor galleries open in the Englewood Civic Center</span></li>
+        <li><b>2008</b><span>Madden Museum of Art opens in Palazzo Verdi</span></li>
+        <li><b>2023</b><span>MOA moves to Marjorie Park and Fiddler's Green Amphitheatre</span></li>
+        <li><b>2025</b><span>Madden Gallery reopens as part of MOA</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <section class="block" id="documentary">
+    <div class="head"><div><div class="eyebrow">Watch</div><h2>MOA at 40: the documentary</h2></div><a href="/videos/">All MOA films &rarr;</a></div>
+    <div class="film">
+      <div class="player" id="player">
+        <img src="https://i.ytimg.com/vi/TFGc9x0zscs/hqdefault.jpg" alt="" loading="lazy">
+        <button type="button" aria-label="Play the MOA 40th Anniversary Documentary">&#9654;</button>
+      </div>
+      <div>
+        <p>MOA celebrated 40 years with this feature-length documentary, made from footage of the organization's past events and programs.</p>
+        <small>87 minutes · Executive Producer: Cynthia Madden Leitner · Editor: Heather Longway · Footage courtesy of the Museum of Outdoor Arts archive</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="head"><div><div class="eyebrow">More about MOA</div><h2>Where to next</h2></div></div>
+    <div class="doors">
+      <a href="https://moaonline.org/staff-board/"><b>Staff and board</b><span>The people behind MOA</span></a>
+      <a href="https://moaonline.org/fiddlers-green/"><b>Fiddler's Green Amphitheatre</b><span>Founded and owned by MOA</span></a>
+      <a href="/archive/"><b>The archive</b><span>Past exhibitions, events and Design and Build years</span></a>
+      <a href="https://moaonline.org/press-and-media-kits/"><b>Press and media kits</b><span>For journalists</span></a>
+    </div>
+  </section>
+</main>
+
+<script src="/site.js"></script>
+<script>
+/* The film loads only when someone presses play, so YouTube sets nothing until then */
+document.querySelector("#player button").addEventListener("click",()=>{
+  document.getElementById("player").innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/TFGc9x0zscs?autoplay=1" title="MOA 40th Anniversary Documentary" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+});
+</script>
+</body>
+</html>

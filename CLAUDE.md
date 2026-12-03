@@ -36,7 +36,7 @@ Every pull request is checked automatically before it can be published. Explain 
 
 `tests/a11y-known-issues.json` lists accessibility problems that were already in the design. Never add to that list to make a check pass; fix the page instead. When one is fixed, remove its line.
 
-New pages are checked automatically. When an old moaonline.org page is retired or merged, add its address to `tests/legacy-urls.csv` and a rule to `_redirects` in the same update.
+Every page is a folder with an `index.html` inside, so its address reads like a folder (`/exhibitions/viewfinders/`). Links between pages start with `/` (`/visit/#tours`, `/site.css`). A new page is a new folder, and it is checked automatically. When an old moaonline.org page is retired or merged, add its address to `tests/legacy-urls.csv` and a rule to `_redirects` in the same update.
 
 Every Monday a separate check ("Weekly live check") tests the live practice site, including outside links, moaonline.org photos and the real redirects. GitHub emails the repo owner if it fails.
 
@@ -48,16 +48,20 @@ Every Monday a separate check ("Weekly live check") tests the live practice site
 | SCFD Free Days | `site.js`, the `FREE_DAYS` list |
 | Header, footer, menus, the "Draft redesign" strip | `site.js` |
 | Colors and fonts | `site.css` |
-| Homepage (option A) and its feature photo | `index.html` |
-| Homepage (option B, the Met-style one) | `index-met.html` |
-| Hours, addresses, tours and prices, FAQs | `visit.html` |
-| The art collection list and filters | `collection.html`, the `W` list (one row per artwork) |
-| A single artwork page (the pattern for new ones) | `artwork-cheshire-cat.html` |
-| A single event page (the pattern for new ones) | `event-wonderland.html` |
+| The homepage (option B, chosen by MOA Nov 20), with its three pathway buttons | `index.html` (address `/`) |
+| Homepage option A, kept for comparison | `option-a/index.html` (`/option-a/`) |
+| Hours, addresses, tours and prices, FAQs | `visit/index.html` (`/visit/`) |
+| The art collection list and filters | `collection/index.html`, the `W` list (one row per artwork) |
+| A single artwork page (the pattern for new ones) | `collection/alice-the-cheshire-cat-by-harry-marinsky/index.html` |
+| A single event page (the pattern for new ones) | `events/past/wonderland/index.html` |
+| A single exhibition page (the pattern for new ones; the status line reads its dates) | `exhibitions/viewfinders/index.html` |
+| A Design and Build year (the pattern for every year) | `design-and-build/archive/2025/index.html` |
+| About (mission, history, the 40th documentary) | `about/index.html` |
+| The film library | `videos/index.html`; the films themselves are the `VIDEOS` list in `videos/videos.js` |
+| The archive (past exhibitions, Design and Build years, past events) | `archive/index.html`; the lists are in `archive/archive.js` |
 | Victorian Diorama: every seasonal installation, current and past | `dioramas.js`, the `DIORAMAS` list (newest first; `current:true` marks the one on view) |
-| Victorian Diorama main page, and the one page every installation uses | `victorian-diorama.html`, `diorama.html` (opened as `diorama.html?s=<id>`) |
-| The current diorama on homepage B ("Now on view") | `site.js`, its entry in the `EVENTS` list (`notInComingUp:true` keeps it out of homepage A's "Coming up") |
-| The Victorian Diorama tile on homepage A ("The art" section) | `index.html`; it names the current installation from `dioramas.js` by itself |
+| Victorian Diorama main page, and the one page every installation uses | `exhibitions/diorama/index.html`, `exhibitions/diorama/installation/index.html` (opened as `/exhibitions/diorama/installation/?s=<id>`) |
+| The current diorama on the homepage ("Now on view") | `site.js`, its entry in the `EVENTS` list (`notInComingUp:true` keeps it out of option A's "Coming up") |
 | Where old moaonline.org addresses go | `_redirects` (the rules) and `tests/legacy-urls.csv` (the list that must never break) |
 | The automatic checks | `tests/`, `.github/workflows/`, `package.json` |
 

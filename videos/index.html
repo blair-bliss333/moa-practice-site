@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOA Films: The Video Library | Museum of Outdoor Arts</title>
+<meta name="description" content="More than 120 films from the Museum of Outdoor Arts: Design and Build years back to 1993, artist forums and process films, Palazzo Verdi, Hudson Holiday and the 40th anniversary documentary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<!-- One searchable library for every MOA film. The list lives in videos.js (one row per film);
+     a new film is one new row there. Films stay hosted on YouTube or Vimeo; this page is where people find them. -->
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:26px 0 8px}
+.tools input{flex:1;min-width:240px;font:inherit;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.shelves{display:flex;flex-wrap:wrap;gap:8px}
+.shelves button{font:inherit;font-size:15px;font-weight:500;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;color:var(--ink)}
+.shelves button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.count{color:var(--muted);font-size:15px;margin:10px 0 22px}
+.films{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.film{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.film .tile{aspect-ratio:16/9;display:flex;align-items:flex-end;justify-content:space-between;padding:14px 16px;color:#fff}
+.film .tile b{font-size:30px;font-weight:700;line-height:1}
+.film .tile small{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.film .tile i{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:15px}
+.t-db{background:var(--teal)}.t-art{background:var(--teal-deep)}.t-events{background:#8F4C24}.t-moa{background:#5E4F18}
+.film .body{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.film h2{font-size:16.5px;font-weight:500;margin:0 0 6px;line-height:1.3}
+.film p{margin:auto 0 0;color:var(--muted);font-size:14px}
+.film:hover h2{text-decoration:underline}
+.feature{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center;background:var(--teal-deep);color:#fff;border-radius:22px;padding:32px;margin-top:22px}
+.feature img{width:100%;border-radius:12px;aspect-ratio:16/9;object-fit:cover}
+.feature h2{font-size:clamp(24px,2.6vw,32px);margin:6px 0 10px;line-height:1.15}
+.feature p{margin:0 0 18px;opacity:.9}
+.feature .eyebrow{color:var(--gold-tint)}
+.feature .btn{background:#fff;color:var(--teal-deep)}
+.none{display:none;color:var(--muted);padding:20px 0}
+@media (max-width:980px){.films{grid-template-columns:repeat(3,1fr)}.feature{grid-template-columns:1fr}}
+@media (max-width:760px){.films{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.films{grid-template-columns:1fr}.feature{padding:22px}}
+</style>
+</head>
+<body data-section="">
+<main id="content" class="wrap">
+  <div class="crumbs"><a href="/">Home</a> / <a href="/about/">About</a> / Films</div>
+  <div class="pagehead">
+    <div class="eyebrow">The MOA film library</div>
+    <h1>Watch MOA</h1>
+    <p class="lede">Every MOA film in one place: Design and Build back to 1993, artist forums and process films, holiday light shows, and four decades of the museum itself.</p>
+  </div>
+
+  <section class="feature" aria-label="Featured film">
+    <img src="https://i.ytimg.com/vi/TFGc9x0zscs/hqdefault.jpg" alt="Still from the MOA 40th Anniversary Documentary" loading="lazy">
+    <div>
+      <div class="eyebrow">Featured · 87 minutes</div>
+      <h2>MOA at 40: the documentary</h2>
+      <p>Four decades of MOA's events and programs, from the museum's own archive.</p>
+      <a class="btn" href="/about/#documentary">Watch the documentary</a>
+    </div>
+  </section>
+
+  <div class="tools">
+    <label for="q" class="skip">Search the films</label>
+    <input id="q" type="search" placeholder="Search by title, artist or year" autocomplete="off">
+    <div class="shelves" id="shelves" role="group" aria-label="Show films from one shelf"></div>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="films" id="films"></div>
+  <p class="none" id="none">No films match that search. Try an artist's name or a year.</p>
+</main>
+
+<script src="/site.js"></script>
+<script src="/videos/videos.js"></script>
+<script>
+const SHELVES=[["all","All films"],["db","Design and Build"],["art","Art and artists"],["events","Events and holidays"],["moa","About MOA"]];
+const params=new URLSearchParams(location.search);
+let shelf=params.get("shelf")||"all";
+const q=document.getElementById("q"); q.value=params.get("q")||"";
+const sh=document.getElementById("shelves");
+function render(){
+  sh.innerHTML=SHELVES.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===shelf}">${l}</button>`).join("");
+  const words=q.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const list=VIDEOS.filter(v=>(shelf==="all"||v.c===shelf) && words.every(w=>(v.t+" "+(v.y||"")+" "+v.p).toLowerCase().includes(w)));
+  document.getElementById("films").innerHTML=list.map(v=>{
+    const label=SHELVES.find(s=>s[0]===v.c)[1];
+    return `<a class="film" href="${v.u}"><div class="tile t-${v.c}"><div><small>${label}</small><b>${v.f?v.y:""}</b></div><i aria-hidden="true">&#9654;</i></div><div class="body"><h2>${v.t}</h2><p>${v.d?v.d+" · ":""}${v.p}${v.y&&!v.f?" · added "+v.y:""}</p></div></a>`;
+  }).join("");
+  document.getElementById("count").textContent=`${list.length} of ${VIDEOS.length} films`;
+  document.getElementById("none").style.display=list.length?"none":"block";
+}
+sh.addEventListener("click",e=>{const b=e.target.closest("button"); if(b){shelf=b.dataset.k; render();}});
+q.addEventListener("input",render);
+render();
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 /* The Victorian Diorama: one entry per seasonal installation, newest first.
-   The main page (victorian-diorama.html) and every installation page (diorama.html?s=<id>)
+   The main page (/exhibitions/diorama/) and every installation page (/exhibitions/diorama/installation/?s=<id>)
    are built from this list. To add next season: copy an entry, put it at the top,
    give it a new id, and move `current:true` onto it.
    Text and photos come from moaonline.org/victorian-diorama/ and its installation pages. */

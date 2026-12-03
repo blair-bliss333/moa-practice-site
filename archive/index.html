@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The MOA Archive: Past Exhibitions, Events and Design and Build | Museum of Outdoor Arts</title>
+<meta name="description" content="Everything the Museum of Outdoor Arts has shown and staged: past exhibitions, Victorian Diorama installations, Design and Build years, past events and films.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<!-- One archive with a door for each kind of history. The lists live in archive.js. -->
+<style>
+.doors{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:26px}
+.doors a{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-decoration:none;display:flex;flex-direction:column}
+.doors b{font-weight:500;font-size:17px}
+.doors span{color:var(--muted);font-size:14.5px}
+.doors a:hover b{text-decoration:underline}
+.find{margin:30px 0 0}
+.find input{width:100%;font:inherit;padding:13px 18px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.shelf{scroll-margin-top:96px}
+.rows{list-style:none;padding:0;margin:0;columns:2;column-gap:40px}
+.rows li{break-inside:avoid;border-bottom:1px solid var(--line)}
+.rows a{display:flex;justify-content:space-between;gap:16px;padding:13px 0;text-decoration:none}
+.rows a b{font-weight:500}
+.rows a span{color:var(--muted);font-size:14.5px;white-space:nowrap;text-align:right}
+.rows a:hover b{text-decoration:underline}
+.diorama{display:grid;grid-template-columns:1fr 1.2fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none}
+.diorama img{width:100%;height:100%;min-height:240px;object-fit:cover}
+.diorama div{padding:28px}
+.diorama h3{font-size:24px;margin:0 0 8px}
+.diorama p{margin:0 0 14px;color:var(--muted)}
+.diorama span{color:var(--teal);font-weight:500}
+.none{display:none;color:var(--muted);padding:24px 0 0}
+@media (max-width:980px){.doors{grid-template-columns:1fr 1fr}.rows{columns:1}.diorama{grid-template-columns:1fr}}
+@media (max-width:480px){.doors{grid-template-columns:1fr}.rows a{flex-direction:column;gap:2px}.rows a span{text-align:left}}
+</style>
+</head>
+<body data-section="">
+<main id="content" class="wrap">
+  <div class="crumbs"><a href="/">Home</a> / <a href="/about/">About</a> / Archive</div>
+  <div class="pagehead">
+    <div class="eyebrow">Since 1981</div>
+    <h1>The MOA archive</h1>
+    <p class="lede">Every show, season and summer build MOA has staged, gathered in one place. Search it, or step through a door.</p>
+  </div>
+
+  <nav class="doors" aria-label="Archive sections">
+    <a href="#exhibitions"><b>Exhibitions</b><span id="n-ex">Indoor and outdoor shows</span></a>
+    <a href="#diorama"><b>Victorian Diorama</b><span>Every seasonal installation</span></a>
+    <a href="#design-and-build"><b>Design and Build</b><span>Each year's build and winners</span></a>
+    <a href="#events"><b>Past events</b><span id="n-ev">Concerts, festivals, nights out</span></a>
+    <a href="/videos/"><b>Films</b><span>The MOA film library</span></a>
+  </nav>
+
+  <div class="find">
+    <label for="q" class="skip">Search the archive</label>
+    <input id="q" type="search" placeholder="Search the archive: an artist, a show, a year" autocomplete="off">
+  </div>
+  <p class="none" id="none">Nothing in the archive matches that. Try a year or an artist's last name.</p>
+
+  <section class="block shelf" id="exhibitions">
+    <div class="head"><div><div class="eyebrow">Exhibitions</div><h2>Past and recent shows</h2></div></div>
+    <ul class="rows" id="list-ex"></ul>
+  </section>
+
+  <section class="block shelf" id="diorama">
+    <div class="head"><div><div class="eyebrow">Victorian Diorama</div><h2>A new world each season</h2></div></div>
+    <a class="diorama" href="/exhibitions/diorama/#past">
+      <img src="https://moaonline.org/wp-content/uploads/2020/09/IMG_2227-600x400.jpg" alt="The Victorian Diorama lit up at night outside Marjorie Park" loading="lazy">
+      <div><h3>Every installation since 2020</h3><p>A historic Victorian bus shelter outside the north fence of Marjorie Park, with a new art installation each season. Free, and lit up after dark.</p><span>See all the seasons &rarr;</span></div>
+    </a>
+  </section>
+
+  <section class="block shelf" id="design-and-build">
+    <div class="head"><div><div class="eyebrow">Design and Build</div><h2>Year by year</h2></div><a href="https://moaonline.org/design-and-build-competition-archive/">Competition archive &rarr;</a></div>
+    <ul class="rows" id="list-db"></ul>
+  </section>
+
+  <section class="block shelf" id="events">
+    <div class="head"><div><div class="eyebrow">Past events</div><h2>Nights to remember</h2></div></div>
+    <ul class="rows" id="list-ev"></ul>
+  </section>
+</main>
+
+<script src="/site.js"></script>
+<script src="/archive/archive.js"></script>
+<script>
+const row=x=>`<li><a href="${x.u}"><b>${x.t}</b><span>${x.w||""}</span></a></li>`;
+const lists=[["list-ex",ARCHIVE.exhibitions],["list-db",ARCHIVE.db],["list-ev",ARCHIVE.events]];
+const q=document.getElementById("q");
+function render(){
+  const words=q.value.toLowerCase().split(/\s+/).filter(Boolean);
+  let shown=0;
+  lists.forEach(([id,items])=>{
+    const hit=items.filter(x=>words.every(w=>(x.t+" "+(x.w||"")).toLowerCase().includes(w)));
+    document.getElementById(id).innerHTML=hit.map(row).join("");
+    document.getElementById(id).closest("section").style.display=hit.length?"":"none";
+    shown+=hit.length;
+  });
+  const dio=document.getElementById("diorama");
+  const dioHit=!words.length||words.every(w=>"victorian diorama season installation bus shelter".includes(w));
+  dio.style.display=dioHit?"":"none";
+  document.getElementById("none").style.display=(shown||dioHit)?"none":"block";
+}
+q.addEventListener("input",render);
+document.getElementById("n-ex").textContent=ARCHIVE.exhibitions.length+" shows";
+document.getElementById("n-ev").textContent=ARCHIVE.events.length+" events since 2021";
+render();
+</script>
+</body>
+</html>
