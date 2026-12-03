@@ -15,11 +15,30 @@ This is a PRACTICE COPY of the Museum of Outdoor Arts website redesign. It is no
 2. Make the edit. Touch only what she asked for.
 3. Show her the result in the browser pane, on desktop and at phone width.
 4. On her yes, commit with a one-line note a non-developer can read ("Match the adult tour price on the Visit page to the FAQ").
-5. When she says to send it for review, push the branch and open a pull request. Netlify builds a preview link for it; give her that link.
-6. When she brings back findings from Codex, check each one yourself before agreeing. Say which are real and which are not, fix only the real ones, and show her again.
-7. Publishing = merging the pull request. In this practice copy she can merge herself.
+5. Before pushing, run the checks yourself (`npm test`; on a fresh copy run `npm ci` first). Fix anything they find, then push.
+6. When she says to send it for review, push the branch and open a pull request. Netlify builds a preview link for it; give her that link. GitHub runs the same checks ("Site checks") on the pull request.
+7. When she brings back findings from Codex, check each one yourself before agreeing. Say which are real and which are not, fix only the real ones, and show her again.
+8. Publishing = merging the pull request, and GitHub only allows it once "Site checks" shows a green tick. Never look for a way around a red X; fix what it found.
 
 One update at a time: finish, review and merge one before starting the next.
+
+## The checks (what the green tick means)
+
+Every pull request is checked automatically before it can be published. Explain a failure to her in plain words: what broke, on which page, and what you'll do about it.
+
+| Check | What it catches |
+| --- | --- |
+| HTML is well formed | Broken page structure, a missing photo description |
+| Every old address has a working redirect | An old moaonline.org address in `tests/legacy-urls.csv` with no rule in `_redirects`, or a rule pointing at a page that doesn't exist |
+| Pages open cleanly | Any page that errors, loses its header, content or footer, or has no main heading, on a computer or a phone |
+| Links work | Any link, photo, stylesheet or script inside this site that leads nowhere |
+| Accessibility | New WCAG 2.1 AA problems (low-contrast text, unlabeled links, and so on) |
+
+`tests/a11y-known-issues.json` lists accessibility problems that were already in the design. Never add to that list to make a check pass; fix the page instead. When one is fixed, remove its line.
+
+New pages are checked automatically. When an old moaonline.org page is retired or merged, add its address to `tests/legacy-urls.csv` and a rule to `_redirects` in the same update.
+
+Every Monday a separate check ("Weekly live check") tests the live practice site, including outside links, moaonline.org photos and the real redirects. GitHub emails the repo owner if it fails.
 
 ## Where things live
 
@@ -39,6 +58,8 @@ One update at a time: finish, review and merge one before starting the next.
 | Victorian Diorama main page, and the one page every installation uses | `victorian-diorama.html`, `diorama.html` (opened as `diorama.html?s=<id>`) |
 | The current diorama on homepage B ("Now on view") | `site.js`, its entry in the `EVENTS` list (`notInComingUp:true` keeps it out of homepage A's "Coming up") |
 | The Victorian Diorama tile on homepage A ("The art" section) | `index.html`; it names the current installation from `dioramas.js` by itself |
+| Where old moaonline.org addresses go | `_redirects` (the rules) and `tests/legacy-urls.csv` (the list that must never break) |
+| The automatic checks | `tests/`, `.github/workflows/`, `package.json` |
 
 Photos load from moaonline.org's media library. A new photo she wants to use either comes from there (paste its address) or gets added to this folder.
 
@@ -49,7 +70,10 @@ Photos load from moaonline.org's media library. A new photo she wants to use eit
 - Never touch moaonline.org, WordPress, WP Engine, Eventbrite or MailerLite from here. Reading a public moaonline.org page for facts is fine.
 - Never invent facts for the site (dates, prices, artist names, hours). If something isn't in what she gave you or on moaonline.org, ask her.
 - Never force-push, delete branches she made, or rewrite history. To undo, make a new commit that puts things back.
+- Never weaken, skip or delete a check, and never edit `.github/workflows/` or the files in `tests/` unless Blair asks.
 
 ## Undo
 
-"Put it back the way it was before my last update" = revert the last merged commit on a new branch and walk it through the same review. On the live site later, Netlify's Deploys page restores any earlier version in one click.
+"Put it back the way it was before my last update" = revert the last merged commit on a new branch and walk it through the same review.
+
+In an emergency (the live practice site is broken right now), the fastest fix is Netlify, not code: in Netlify, open the site's Deploys page, click the last deploy that worked, and choose "Publish deploy." The site is back in under a minute. Then fix the cause through a normal pull request.

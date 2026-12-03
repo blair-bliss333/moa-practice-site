@@ -1,0 +1,9 @@
+# Old moaonline.org addresses → their home on this site. Every row in tests/legacy-urls.csv needs a rule here.
+# Format: old-address  new-address  301
+/visit/                                       /visit.html                  301
+/faqs/                                        /visit.html                  301
+/tours/                                       /visit.html                  301
+/alice-the-cheshire-cat-by-harry-marinsky/    /artwork-cheshire-cat.html   301
+/2020-fall-diorama/                           /victorian-diorama.html      301
+/2021-summer-diorama/                         /victorian-diorama.html      301
+/2022-winter-diorama/                         /victorian-diorama.html      301

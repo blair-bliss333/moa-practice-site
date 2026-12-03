@@ -1,0 +1,12 @@
+{
+  "about": "Accessibility problems already in the draft design on Dec 3 2026. The check lets these through so updates can keep moving, and fails on anything NEW. Each is a real WCAG 2.1 AA problem to fix; once fixed, delete its line so it can never come back. 'matches' is a CSS selector for the elements affected.",
+  "issues": [
+    { "rule": "color-contrast", "matches": "form.news button", "why": "Newsletter Sign up button in the footer: white on MOA gold, 2.77:1 (needs 4.5:1)" },
+    { "rule": "color-contrast", "matches": ".ways a.primary b, .ways a.primary small", "why": "Homepage 'Become a member' tile: white and cream on gold, 2.3 to 2.8:1" },
+    { "rule": "color-contrast", "matches": ".badge.b-open", "why": "Gold 'Open 24/7' badges on artwork cards: 2.06:1" },
+    { "rule": "color-contrast", "matches": "#madden-status", "why": "Gallery 'Closed' pill: rust on light rust, 4.21:1 (appears only when the gallery is closed)" },
+    { "rule": "color-contrast", "matches": ".ways a small, button[data-k] small", "why": "Small light captions on the Join and Give tiles and the collection filter counts: 4.15 to 4.39:1" },
+    { "rule": "color-contrast", "matches": ".past", "why": "Past Free Days on the Visit page: light grey, 2.26:1" },
+    { "rule": "link-in-text-block", "matches": ".crumbs a", "why": "Breadcrumb links look like plain text: no underline and 1.21:1 against the grey around them" }
+  ]
+}

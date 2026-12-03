@@ -1,0 +1,32 @@
+# Every Monday morning, check the LIVE practice site: pages, outside links and photos,
+# and the old-address redirects. GitHub emails the repo owner if this fails.
+name: Weekly live check
+
+on:
+  schedule:
+    - cron: "0 14 * * 1"   # Mondays 14:00 UTC = 7 AM Denver (MST)
+  workflow_dispatch:
+
+jobs:
+  live:
+    name: Live site check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE_URL: https://moa-practice-site.netlify.app
+      CHECK_EXTERNAL: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-check-report
+          path: playwright-report/
+          retention-days: 30
