@@ -5,6 +5,7 @@ const LIVE = "https://moaonline.org";
 
 /* ---------- The calendar: the single source for dates ---------- */
 const EVENTS = [
+  {start:"2026-11-19", end:"2027-02-26", title:"HYBYCOZO: The Art of Light Forms", kind:"Exhibition · Madden Gallery · Free", blurb:"Illuminated steel sculptures cast their patterns across the walls in the largest indoor show of the collective's career.", img:"2026/10/HybycozoInstall-11.03.26-018-600x400.jpg", url:"/exhibitions/hybycozo/", cta:"Plan your visit"},
   {start:"2026-10-02", end:"2026-10-02", title:"Laughs on the Lawn: Brandt Tobler", kind:"Comedy night · Marjorie Park", park:true, img:"2026/09/1-1-600x400.png", url:LIVE+"/lol/"},
   {start:"2026-10-03", end:"2026-10-03", title:"Laughs on the Lawn: Dr. Kevin Fitzgerald", kind:"Comedy night · Marjorie Park", park:true, img:"2026/09/1-1-600x400.png", url:LIVE+"/lol/"},
   {start:"2026-10-10", end:"2026-10-10", title:"80's Costume Party with 6 Million Dollar Band", kind:"Marjorie Park LIVE! · Doors 6pm, music 7 to 9pm", park:true, blurb:"Colorado's premier 80s dance band. Leg warmers strongly encouraged.", img:"2026/09/image-600x400.jpeg", url:LIVE+"/6mdb/", cta:"Get tickets"},
@@ -68,6 +69,7 @@ const NAV = [
     ["/visit/#faq","FAQs",""]]],
   ["on","What's On",[
     ["/#on-view","Events and tickets","Concerts, comedy, movie nights"],
+    ["/exhibitions/hybycozo/","HYBYCOZO","Now at Madden Gallery, free"],
     ["/exhibitions/diorama/","Victorian Diorama","A new installation each season, free 24/7"],
     ["/archive/#exhibitions","Exhibitions","Madden Gallery and outdoor shows, past and present"],
     ["/videos/","Films","The MOA film library"]]],
