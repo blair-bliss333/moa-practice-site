@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="/site.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -58,7 +58,7 @@
 </head>
 <body data-section="art">
 <main id="content" class="wrap">
-  <div class="crumbs"><a href="index.html">Home</a> / <a href="collection.html">The Art</a> / <a href="collection.html?place=marjorie">Marjorie Park</a> / Alice & The Cheshire Cat</div>
+  <div class="crumbs"><a href="/">Home</a> / <a href="/collection/">The Art</a> / <a href="/collection/?place=marjorie">Marjorie Park</a> / Alice & The Cheshire Cat</div>
 
   <div class="art">
     <img class="main" src="https://moaonline.org/wp-content/uploads/2021/06/CheshireCat-04.28.21-001-1000x667.jpg" alt="Bronze sculpture of Alice with the Cheshire Cat, its grin finished in gold, in Marjorie Park">
@@ -71,13 +71,13 @@
         <li><b>Year</b><span>1994</span></li>
         <li><b>Material</b><span>Bronze</span></li>
         <li><b>Size</b><span>10.5 ft × 8 ft × 10 ft</span></li>
-        <li><b>Where</b><span><a href="visit.html#marjorie-park" style="color:var(--teal)">Marjorie Park</a>, Greenwood Village</span></li>
+        <li><b>Where</b><span><a href="/visit/#marjorie-park" style="color:var(--teal)">Marjorie Park</a>, Greenwood Village</span></li>
       </ul>
       <div class="card see">
         <span class="status" id="park-status"><i></i>Checking</span>
         <h2>Can I see it?</h2>
         <p id="see-next">Marjorie Park opens for events, scheduled tours and SCFD Free Days, and to members by appointment.</p>
-        <div class="btns"><a class="btn rust" href="visit.html#tours">Book a tour</a><a class="btn line" href="visit.html#free-days">Free Days</a></div>
+        <div class="btns"><a class="btn rust" href="/visit/#tours">Book a tour</a><a class="btn line" href="/visit/#free-days">Free Days</a></div>
       </div>
     </div>
   </div>
@@ -91,7 +91,7 @@
   </section>
 
   <section class="block">
-    <div class="head"><div><div class="eyebrow">More from the series</div><h2>Alice in Marjorie Park</h2></div><a href="collection.html?q=marinsky">All works by Marinsky &rarr;</a></div>
+    <div class="head"><div><div class="eyebrow">More from the series</div><h2>Alice in Marjorie Park</h2></div><a href="/collection/?q=marinsky">All works by Marinsky &rarr;</a></div>
     <div class="series">
       <a href="https://moaonline.org/alice-the-caterpillar-by-harry-marinsky/"><img src="https://moaonline.org/wp-content/uploads/2020/10/DSC_3443-e1602014320269-600x400.jpg" alt="Alice and the Caterpillar bronze"><b>Alice & The Caterpillar</b><span>Harry Marinsky</span></a>
       <a href="https://moaonline.org/queen-of-hearts-by-harry-marinsky/"><img src="https://moaonline.org/wp-content/uploads/2021/06/QueenOfHearts-003-scaled-e1634146940297-600x400.jpg" alt="Queen of Hearts bronze"><b>Queen of Hearts</b><span>Harry Marinsky</span></a>
@@ -101,7 +101,7 @@
   </section>
 </main>
 
-<script src="site.js"></script>
+<script src="/site.js"></script>
 <script>
 const p=parkNext(), ps=document.getElementById("park-status");
 ps.className="status "+p.cls; ps.innerHTML="<i></i>"+p.text;

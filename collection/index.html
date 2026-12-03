@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="/site.css">
 <style>
 .tools{position:sticky;top:76px;z-index:5;background:var(--paper);padding:16px 0;margin-top:20px;border-bottom:1px solid var(--line)}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -20,7 +20,7 @@
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .chips button{font:inherit;font-size:15px;font-weight:500;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;color:var(--ink)}
 .chips button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
-.chips button small{opacity:.7;margin-left:4px}
+.chips button small{margin-left:4px}
 .count{color:var(--muted);font-size:15px;margin:18px 0 14px}
 .where{display:none;padding:16px 20px;margin-bottom:18px}
 .where b{font-weight:500}
@@ -32,7 +32,7 @@
 .work img{aspect-ratio:1;object-fit:cover;width:100%;transition:transform .4s}
 .work:hover img{transform:scale(1.04)}
 .work .badge{position:absolute;left:10px;top:10px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
-.b-open{background:var(--gold);color:#fff}.b-park{background:rgba(255,255,255,.92);color:var(--teal)}
+.work .badge.b-open{background:var(--gold);color:var(--ink)}.work .badge.b-park{background:rgba(255,255,255,.92);color:var(--teal)}
 .work b{display:block;font-weight:500;font-size:16px;margin-top:10px;line-height:1.3}
 .work span{color:var(--muted);font-size:14px}
 .work:hover b{text-decoration:underline}
@@ -43,7 +43,7 @@
 </head>
 <body data-section="art">
 <main id="content" class="wrap">
-  <div class="crumbs"><a href="index.html">Home</a> / The Art</div>
+  <div class="crumbs"><a href="/">Home</a> / The Art</div>
   <div class="pagehead">
     <div class="eyebrow">The collection</div>
     <h1>A museum without walls</h1>
@@ -64,19 +64,19 @@
   <div class="card none" id="none">Nothing matches that search. Try an artist's last name, like Marinsky or Antoniazzi.</div>
 </main>
 
-<script src="site.js"></script>
+<script src="/site.js"></script>
 <script>
 const PLACES = {
-  marjorie:{name:"Marjorie Park", city:"greenwood", open:false, info:"Open for events, scheduled tours and SCFD Free Days, and to members by appointment.", link:["visit.html#marjorie-park","Plan a park visit"]},
+  marjorie:{name:"Marjorie Park", city:"greenwood", open:false, info:"Open for events, scheduled tours and SCFD Free Days, and to members by appointment.", link:["/visit/#marjorie-park","Plan a park visit"]},
   plaza:{name:"Greenwood Plaza and Westlands Park", city:"greenwood", open:true, info:"In public spaces around Fiddler's Green Circle, open 24/7. Westlands Park (5701 S. Quebec St.) is open dawn to dusk.", link:["https://moaonline.org/tours/","Walking tour map"]},
   fiddlers:{name:"Fiddler's Green Amphitheatre", city:"greenwood", open:false, info:"Murals and installations at the amphitheatre, 6350 Greenwood Plaza Blvd.", link:["https://moaonline.org/fiddlers-green/","About the amphitheatre"]},
-  madden:{name:"Madden Gallery", city:"greenwood", open:false, info:"Inside Palazzo Verdi. Tuesday to Friday, 10am to 4pm, free.", link:["visit.html#madden-gallery","Gallery details"]},
+  madden:{name:"Madden Gallery", city:"greenwood", open:false, info:"Inside Palazzo Verdi. Tuesday to Friday, 10am to 4pm, free.", link:["/visit/#madden-gallery","Gallery details"]},
   englewood:{name:"Englewood", city:"englewood", open:true, info:"Around the Englewood Civic Center and South Broadway, open 24/7. A few pieces are indoors at the Civic Center, open during building hours.", link:["https://moaonline.org/tours/","Walking tour map"]}
 };
 /* [title, artist, place, live page slug, image, indoor] */
 const W = [
  ["Alice & The Caterpillar","Harry Marinsky","marjorie","alice-the-caterpillar-by-harry-marinsky","2020/10/DSC_3443-e1602014320269-600x400.jpg"],
- ["Alice & The Cheshire Cat","Harry Marinsky","marjorie","LOCAL:artwork-cheshire-cat.html","2021/06/CheshireCat-04.28.21-001-600x400.jpg"],
+ ["Alice & The Cheshire Cat","Harry Marinsky","marjorie","LOCAL:/collection/alice-the-cheshire-cat-by-harry-marinsky/","2021/06/CheshireCat-04.28.21-001-600x400.jpg"],
  ["Biography","Neil Goodman","marjorie","biography-by-neil-goodman","2020/10/MP-Grand-Opening-06.12.21-742-scaled-e1624380403426-600x400.jpg"],
  ["Chloe","Roger Leitner","marjorie","chloe-by-roger-leitner","2021/10/Chloe-06.08.21-010-600x400.jpg"],
  ["Departure","George Lundeen","marjorie","departure-by-george-lundeen","2020/10/IMG_8590-600x400.jpeg"],
@@ -98,7 +98,7 @@ const W = [
  ["Three Gossips","Harry Marinsky","marjorie","three-gossips-by-harry-marinsky","2020/10/Gossips-06.23.21-005-600x400.jpg"],
  ["Two Open Trapezoids: Excentric V","George Rickey","marjorie","two-open-trapezoids-excentric-v-by-george-rickey","2020/10/Screen-Shot-2021-06-22-at-10.32.18-AM-600x400.png"],
  ["Uncomplicated Moon","Reven Swanson","marjorie","uncomplicated-moon-by-reven-swanson","2020/10/Fiddlers-Green-Amphitheater-Living-Walls-160624-JBirkey-5-e1602094444597-600x400.jpg"],
- ["Victorian Diorama","Seasonal installation","marjorie","LOCAL:victorian-diorama.html","2020/09/IMG_2227-600x400.jpg"],
+ ["Victorian Diorama","Seasonal installation","marjorie","LOCAL:/exhibitions/diorama/","2020/09/IMG_2227-600x400.jpg"],
  ["Windsong III","Robert Mangold","marjorie","windsong-iii-robert-mangold","2020/10/Windsong-05.04.21-001-600x400.jpg"],
  ["Winged Lion of St. Mark","","marjorie","winged-lion-of-st-mark","2020/10/WingedLionofStMarks-e1602100340238-600x400.jpg"],
  ["Woman of Authority","Agnes Nyanhongo","marjorie","woman-of-authority-by-agnes-nyanhongo","2020/10/Woman-of-Authority-by-Agnes-Nyanhongo-e1602100685233-600x400.jpg"],

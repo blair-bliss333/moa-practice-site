@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="/site.css">
 <style>
 .art{display:grid;grid-template-columns:1.4fr 1fr;gap:44px;align-items:start;padding-top:18px}
 .art img.main{border-radius:var(--radius);width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
@@ -43,12 +43,12 @@
 </head>
 <body data-section="art">
 <main id="content" class="wrap">
-  <div class="crumbs"><a href="index.html">Home</a> / <a href="collection.html">The Art</a> / <a href="collection.html?place=marjorie">Marjorie Park</a> / <a href="victorian-diorama.html">Victorian Diorama</a> / <span id="crumb"></span></div>
+  <div class="crumbs"><a href="/">Home</a> / <a href="/collection/">The Art</a> / <a href="/collection/?place=marjorie">Marjorie Park</a> / <a href="/exhibitions/diorama/">Victorian Diorama</a> / <span id="crumb"></span></div>
   <div id="page"></div>
 </main>
 
-<script src="site.js"></script>
-<script src="dioramas.js"></script>
+<script src="/site.js"></script>
+<script src="/dioramas.js"></script>
 <script>
 const id = new URLSearchParams(location.search).get("s");
 const i = DIORAMAS.findIndex(x => x.id === id);
@@ -70,11 +70,11 @@ document.getElementById("crumb").textContent = d.season;
 
 const rows = (d.credits||[]).map(([k,v]) => `<li><b>${k}</b><span>${v}</span></li>`).join("")
   + `<li><b>${d.current ? "On view" : "Was on view"}</b><span>${d.dates || d.season}</span></li>`
-  + `<li><b>Where</b><span><a href="victorian-diorama.html">The Victorian Diorama</a>, just outside the north fence of Marjorie Park, Greenwood Village</span></li>`;
+  + `<li><b>Where</b><span><a href="/exhibitions/diorama/">The Victorian Diorama</a>, just outside the north fence of Marjorie Park, Greenwood Village</span></li>`;
 
 const visit = d.current
-  ? `<div class="card see"><span class="status s-open"><i></i>On view now · free, 24/7</span><h2 style="margin-top:12px">Go see it</h2><p>The diorama sits just outside the north fence of Marjorie Park, so you can visit any time, day or night. It is lit after dark until midnight.</p><div class="btns"><a class="btn rust" href="https://maps.google.com/?q=6331+S+Fiddlers+Green+Circle+Greenwood+Village+CO+80111">Directions</a><a class="btn line" href="victorian-diorama.html">About the Diorama</a></div></div>`
-  : `<div class="card see"><h2>This installation has closed</h2><p>A new installation fills the diorama each season.</p><div class="btns"><a class="btn rust" href="victorian-diorama.html#current">See what's on view now</a></div></div>`;
+  ? `<div class="card see"><span class="status s-open"><i></i>On view now · free, 24/7</span><h2 style="margin-top:12px">Go see it</h2><p>The diorama sits just outside the north fence of Marjorie Park, so you can visit any time, day or night. It is lit after dark until midnight.</p><div class="btns"><a class="btn rust" href="https://maps.google.com/?q=6331+S+Fiddlers+Green+Circle+Greenwood+Village+CO+80111">Directions</a><a class="btn line" href="/exhibitions/diorama/">About the Diorama</a></div></div>`
+  : `<div class="card see"><h2>This installation has closed</h2><p>A new installation fills the diorama each season.</p><div class="btns"><a class="btn rust" href="/exhibitions/diorama/#current">See what's on view now</a></div></div>`;
 
 const newer = DIORAMAS[i-1], older = DIORAMAS[i+1];
 document.getElementById("page").innerHTML = `
@@ -95,8 +95,8 @@ document.getElementById("page").innerHTML = `
     ${d.statement ? `<h2>Artist statement</h2><blockquote>${paras(d.statement)}</blockquote>` : ""}
   </section>
   <nav class="pager" aria-label="More installations">
-    ${newer ? `<a href="diorama.html?s=${newer.id}">&larr; ${newer.title}<small>${newer.season}</small></a>` : "<span></span>"}
-    ${older ? `<a href="diorama.html?s=${older.id}" style="text-align:right">${older.title} &rarr;<small>${older.season}</small></a>` : `<a href="victorian-diorama.html#past" style="text-align:right">All installations &rarr;</a>`}
+    ${newer ? `<a href="/exhibitions/diorama/installation/?s=${newer.id}">&larr; ${newer.title}<small>${newer.season}</small></a>` : "<span></span>"}
+    ${older ? `<a href="/exhibitions/diorama/installation/?s=${older.id}" style="text-align:right">${older.title} &rarr;<small>${older.season}</small></a>` : `<a href="/exhibitions/diorama/#past" style="text-align:right">All installations &rarr;</a>`}
   </nav>`;
 </script>
 </body>

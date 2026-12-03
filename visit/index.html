@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="/site.css">
 <style>
 .jump{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}
 .jump a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-decoration:none;font-size:15px;font-weight:500;color:var(--teal)}
@@ -30,7 +30,7 @@
 .facts li a{color:var(--teal)}
 .days{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .days span{background:var(--gold-tint);color:#5E5016;border-radius:10px;padding:6px 11px;font-size:14.5px;font-weight:500}
-.days span.past{background:#EEECE6;color:#9A9F9F;text-decoration:line-through;font-weight:400}
+.days span.past{background:#EEECE6;color:var(--muted);text-decoration:line-through;font-weight:400}
 .days span.next{background:var(--gold);color:#fff}
 .tours{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
 .tours .card{padding:26px}
@@ -53,7 +53,7 @@
 </head>
 <body data-section="visit">
 <main id="content" class="wrap">
-  <div class="crumbs"><a href="index.html">Home</a> / Visit</div>
+  <div class="crumbs"><a href="/">Home</a> / Visit</div>
   <div class="pagehead">
     <div class="eyebrow">Plan your visit</div>
     <h1>Three ways to see MOA</h1>
@@ -113,7 +113,7 @@
         <li><b>Westlands Park</b><span>5701 S. Quebec St., Greenwood Village. Dawn to dusk.</span></li>
         <li><b>How long</b><span>30 minutes to an hour in either city. Three to four hours to see it all.</span></li>
       </ul>
-      <p style="margin:18px 0 0;display:flex;gap:10px;flex-wrap:wrap"><a class="btn rust" href="collection.html?open=1">See what's open 24/7</a><a class="btn line" href="https://moaonline.org/tours/">Walking tour map</a></p>
+      <p style="margin:18px 0 0;display:flex;gap:10px;flex-wrap:wrap"><a class="btn rust" href="/collection/?open=1">See what's open 24/7</a><a class="btn line" href="https://moaonline.org/tours/">Walking tour map</a></p>
     </div>
     <img src="https://moaonline.org/wp-content/uploads/2020/09/MOAWalkingTour1345.4.21.14-600x400.jpg" alt="Bronze sculpture of a woman in repose by Tom Ware in Englewood">
   </section>
@@ -184,7 +184,7 @@
   </section>
 </main>
 
-<script src="site.js"></script>
+<script src="/site.js"></script>
 <script>
 const m=maddenStatus(), ms=document.getElementById("madden-status");
 ms.className="status "+m.cls; ms.innerHTML="<i></i>"+m.text;

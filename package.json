@@ -4,7 +4,7 @@
   "description": "Checks that run on every pull request before anything reaches the live practice site.",
   "scripts": {
     "test": "npm run test:html && npm run test:redirects && npm run test:pages",
-    "test:html": "html-validate \"*.html\"",
+    "test:html": "html-validate \"**/*.html\"",
     "test:redirects": "node tests/check-redirects.mjs",
     "test:pages": "playwright test",
     "test:live": "cross-env BASE_URL=https://moa-practice-site.netlify.app CHECK_EXTERNAL=1 playwright test"

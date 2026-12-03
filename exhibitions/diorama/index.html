@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="/site.css">
 <style>
 .art{display:grid;grid-template-columns:1.4fr 1fr;gap:44px;align-items:start;padding-top:18px}
 .art img.main{border-radius:var(--radius);width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -44,7 +44,7 @@
 </head>
 <body data-section="art">
 <main id="content" class="wrap">
-  <div class="crumbs"><a href="index.html">Home</a> / <a href="collection.html">The Art</a> / <a href="collection.html?place=marjorie">Marjorie Park</a> / Victorian Diorama</div>
+  <div class="crumbs"><a href="/">Home</a> / <a href="/collection/">The Art</a> / <a href="/collection/?place=marjorie">Marjorie Park</a> / Victorian Diorama</div>
 
   <div class="art">
     <img class="main" src="https://moaonline.org/wp-content/uploads/2020/09/IMG_2227-1000x750.jpg" alt="The Victorian Diorama, a historic Victorian bus shelter with glass windows, outside Marjorie Park">
@@ -55,7 +55,7 @@
       <ul class="label">
         <li><b>Hours</b><span>Open every day, 24/7, 365 days a year. The lights turn off at midnight.</span></li>
         <li><b>Cost</b><span>Free</span></li>
-        <li><b>Where</b><span>Just outside the north fence of <a href="visit.html#marjorie-park">Marjorie Park</a>, at Fiddler’s Green Amphitheatre. 6331 S. Fiddler’s Green Circle, Greenwood Village, CO 80111 · <a href="https://maps.google.com/?q=6331+S+Fiddlers+Green+Circle+Greenwood+Village+CO+80111">Directions</a></span></li>
+        <li><b>Where</b><span>Just outside the north fence of <a href="/visit/#marjorie-park">Marjorie Park</a>, at Fiddler’s Green Amphitheatre. 6331 S. Fiddler’s Green Circle, Greenwood Village, CO 80111 · <a href="https://maps.google.com/?q=6331+S+Fiddlers+Green+Circle+Greenwood+Village+CO+80111">Directions</a></span></li>
         <li><b>Access</b><span>Wheelchair accessible. Free parking. Reachable from the Arapahoe light rail station.</span></li>
       </ul>
     </div>
@@ -79,19 +79,19 @@
   </section>
 </main>
 
-<script src="site.js"></script>
-<script src="dioramas.js"></script>
+<script src="/site.js"></script>
+<script src="/dioramas.js"></script>
 <script>
 const byline = d => d.credits && d.credits[0] ? d.credits[0][1] : "";
 const c = DIORAMA_CURRENT, now = document.getElementById("now");
 if (c) {
-  now.href = "diorama.html?s=" + c.id;
+  now.href = "/exhibitions/diorama/installation/?s=" + c.id;
   now.innerHTML = `<img src="${IMG(c.img)}" alt="${c.imgAlt||""}"><div class="body"><div class="eyebrow">${c.season}</div><h3>${c.title}</h3><p class="by">${byline(c)}</p><p>${(c.about||[])[0]||""}</p><span class="btn rust">See the installation &rarr;</span></div>`;
 } else {
   document.getElementById("current").style.display = "none";
 }
 document.getElementById("past-list").innerHTML = DIORAMA_PAST.map(d =>
-  `<a href="diorama.html?s=${d.id}"><img src="${IMG(d.img).replace(/-\d+x\d+(\.\w+)$/,"-600x400$1")}" alt="${d.imgAlt||""}" loading="lazy"><span class="season">${d.season}</span><b>${d.title}</b><span class="by">${byline(d)}</span></a>`
+  `<a href="/exhibitions/diorama/installation/?s=${d.id}"><img src="${IMG(d.img).replace(/-\d+x\d+(\.\w+)$/,"-600x400$1")}" alt="${d.imgAlt||""}" loading="lazy"><span class="season">${d.season}</span><b>${d.title}</b><span class="by">${byline(d)}</span></a>`
 ).join("");
 </script>
 </body>
