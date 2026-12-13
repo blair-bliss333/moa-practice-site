@@ -1,6 +1,10 @@
-# Practice copy of the MOA website redesign. Plain files, no build step.
+# Practice copy of the MOA website redesign. Eleventy builds the site into _site.
 [build]
-  publish = "."
+  command = "npm run build"
+  publish = "_site"
+
+[build.environment]
+  NODE_VERSION = "22"
 
 # Keep the practice copy out of search engines.
 [[headers]]

@@ -20,6 +20,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - name: Build the site
+        run: npm run build
       - name: HTML is well formed
         run: npm run test:html
       - name: Every old address has a working redirect
