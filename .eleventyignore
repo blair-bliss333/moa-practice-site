@@ -1,0 +1,6 @@
+README.md
+CLAUDE.md
+tests/
+node_modules/
+test-results/
+playwright-report/

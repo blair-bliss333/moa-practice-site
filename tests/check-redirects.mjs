@@ -1,6 +1,10 @@
 // Old moaonline.org addresses must never die. Every address in tests/legacy-urls.csv
-// needs a rule in _redirects that lands on a page that really exists in this folder.
+// needs a rule in _redirects that lands on a page that really exists in the built site (_site).
 import { readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+
+const SITE = process.env.SITE_DIR || "_site";
+if (!existsSync(SITE)) { console.error(`No built site in ${SITE}. Run "npm run build" first.`); process.exit(1); }
 
 const strip = p => (p.length > 1 ? p.replace(/\/+$/, "") : p);
 const rules = readFileSync("_redirects", "utf8").split(/\r?\n/)
@@ -19,7 +23,7 @@ for (const r of rules) {
   if (r.to?.startsWith("/")) {
     const path = r.to.split(/[?#]/)[0];
     const file = path.endsWith("/") ? `${path.slice(1)}index.html` : path.slice(1);
-    if (!existsSync(file)) problems.push(`${r.from} points to ${r.to}, but there is no ${file} in this folder`);
+    if (!existsSync(join(SITE, file))) problems.push(`${r.from} points to ${r.to}, but the built site has no ${file}`);
     if (bySource.has(strip(path)) || rules.some(x => strip(x.from) === strip(path))) problems.push(`${r.from} → ${r.to} is a chain: ${r.to} redirects again`);
   }
 }

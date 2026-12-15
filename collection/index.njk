@@ -1,0 +1,108 @@
+---
+# The collection page. The artworks come from _data/artworks.js and the places from _data/places.js.
+permalink: /collection/index.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Collection | Outdoor Sculpture in Englewood and Greenwood Village | Museum of Outdoor Arts</title>
+<meta name="description" content="Explore the Museum of Outdoor Arts collection by place: Marjorie Park, Greenwood Plaza, Westlands Park, Fiddler's Green Amphitheatre, Madden Gallery and Englewood. Filter to art you can see right now, free, 24/7.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>
+.tools{position:sticky;top:76px;z-index:5;background:var(--paper);padding:16px 0;margin-top:20px;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;font:inherit;padding:12px 16px 12px 42px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px}
+.toggle{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15.5px;cursor:pointer;user-select:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px}
+.toggle input{width:18px;height:18px;accent-color:var(--gold)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chips button{font:inherit;font-size:15px;font-weight:500;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chips button small{margin-left:4px}
+.count{color:var(--muted);font-size:15px;margin:18px 0 14px}
+.where{display:none;padding:16px 20px;margin-bottom:18px}
+.where b{font-weight:500}
+.where p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.where a{color:var(--teal);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.work{text-decoration:none;display:flex;flex-direction:column}
+.work .ph{position:relative;border-radius:12px;overflow:hidden;background:#E7E3DA}
+.work img{aspect-ratio:1;object-fit:cover;width:100%;transition:transform .4s}
+.work:hover img{transform:scale(1.04)}
+.work .badge{position:absolute;left:10px;top:10px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.work .badge.b-open{background:var(--gold);color:var(--ink)}.work .badge.b-park{background:rgba(255,255,255,.92);color:var(--teal)}
+.work b{display:block;font-weight:500;font-size:16px;margin-top:10px;line-height:1.3}
+.work span{color:var(--muted);font-size:14px}
+.work:hover b{text-decoration:underline}
+.none{display:none;padding:28px;text-align:center;color:var(--muted)}
+@media (max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.tools{top:68px}.grid{grid-template-columns:1fr 1fr;gap:14px}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.chips button{white-space:nowrap}}
+</style>
+</head>
+<body data-section="art">
+<main id="content" class="wrap">
+  <div class="crumbs"><a href="/">Home</a> / The Art</div>
+  <div class="pagehead">
+    <div class="eyebrow">The collection</div>
+    <h1>A museum without walls</h1>
+    <p class="lede">Sculpture placed in parks, plazas and public spaces across two cities. Pick a place, search an artist, or switch on "Open 24/7" to see only what you can visit right now, free.</p>
+  </div>
+
+  <div class="tools">
+    <div class="row">
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="#5E6869" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search a title or artist" aria-label="Search the collection"></label>
+      <label class="toggle"><input type="checkbox" id="open"> Open 24/7 only</label>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by place"></div>
+  </div>
+
+  <p class="count" id="count"></p>
+  <div class="card where" id="where"></div>
+  <div class="grid" id="grid"></div>
+  <div class="card none" id="none">Nothing matches that search. Try an artist's last name, like Marinsky or Antoniazzi.</div>
+</main>
+
+<script src="/site.js"></script>
+<script>
+const PLACES = {{ places | dump | safe }};
+/* [title, artist, place, live page slug, image, indoor], built from _data/artworks.js */
+const W = {{ artworks | collectionRows(collections.artwork) | safe }};
+const isOpen = w => PLACES[w[2]].open && !w[5];
+
+const params=new URLSearchParams(window.MOA_QS||location.search);
+let place=params.get("place")||"all";
+const qEl=document.getElementById("q"), openEl=document.getElementById("open");
+qEl.value=params.get("q")||""; openEl.checked=params.get("open")==="1";
+
+const CHIPS=[["all","Everywhere"],["greenwood","Greenwood Village"],["marjorie","Marjorie Park"],["plaza","Greenwood Plaza"],["fiddlers","Fiddler's Green"],["madden","Madden Gallery"],["englewood","Englewood"]];
+const inPlace=(w,p)=>p==="all"||w[2]===p||(p==="greenwood"&&PLACES[w[2]].city==="greenwood");
+
+function render(){
+  const q=qEl.value.trim().toLowerCase();
+  const list=W.filter(w=>inPlace(w,place)&&(!openEl.checked||isOpen(w))&&(!q||(w[0]+" "+w[1]).toLowerCase().includes(q)));
+  document.getElementById("chips").innerHTML=CHIPS.map(([k,l])=>{
+    const n=W.filter(w=>inPlace(w,k)&&(!openEl.checked||isOpen(w))).length;
+    return `<button data-k="${k}" aria-pressed="${k===place}">${l}<small>${n}</small></button>`}).join("");
+  document.getElementById("count").textContent=`Showing ${list.length} work${list.length===1?"":"s"}`+(openEl.checked?" you can see any time, free":"");
+  const wh=document.getElementById("where"), P=PLACES[place];
+  if(P){wh.style.display="block";wh.innerHTML=`<b>${P.name}</b><p>${P.info} <a href="${P.link[0]}">${P.link[1]} &rarr;</a></p>`}else wh.style.display="none";
+  document.getElementById("grid").innerHTML=list.map(w=>{
+    const href=w[3].startsWith("LOCAL:")?w[3].slice(6):LIVE+"/"+w[3]+"/";
+    const badge=isOpen(w)?'<span class="badge b-open">Open 24/7</span>':`<span class="badge b-park">${PLACES[w[2]].name.split(" and ")[0]}</span>`;
+    return `<a class="work" href="${href}"><div class="ph"><img src="${IMG(w[4])}" alt="${w[0]}${w[1]?" by "+w[1]:""}" loading="lazy">${badge}</div><b>${w[0]}</b><span>${w[1]?w[1]+" · ":""}${PLACES[w[2]].name}</span></a>`}).join("");
+  document.getElementById("none").style.display=list.length?"none":"block";
+  const u=new URLSearchParams(); if(place!=="all")u.set("place",place); if(openEl.checked)u.set("open","1"); if(q)u.set("q",q);
+  try{history.replaceState(null,"",location.pathname+(u.toString()?"?"+u:""))}catch(e){} // some browsers block this on local files
+}
+document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("button"); if(b){place=b.dataset.k;render()}});
+qEl.addEventListener("input",render); openEl.addEventListener("change",render);
+render();
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
-// Every page in this folder gets the same checks, on a computer and on a phone.
-// A new page is checked automatically as soon as its index.html file exists.
+// Every page of the built site (_site) gets the same checks, on a computer and on a phone.
+// A new page is checked automatically as soon as the build makes its index.html.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readdirSync, readFileSync } from "node:fs";
@@ -7,7 +7,8 @@ import { join } from "node:path";
 
 // Every page lives in its own folder as index.html (/visit/, /collection/...). Find them all.
 const SKIP = new Set(["node_modules", "tests", "test-results", "playwright-report", ".git", ".github"]);
-const findPages = (dir = "") => readdirSync(join(process.cwd(), dir), { withFileTypes: true }).flatMap(e =>
+const SITE = join(process.cwd(), process.env.SITE_DIR || "_site");
+const findPages = (dir = "") => readdirSync(join(SITE, dir), { withFileTypes: true }).flatMap(e =>
   e.isDirectory() ? (SKIP.has(e.name) ? [] : findPages(join(dir, e.name)))
   : e.name.endsWith(".html") ? ["/" + join(dir, e.name).split("\\").join("/").replace(/(^|\/)index\.html$/, "$1")] : []);
 const PAGES = findPages().sort();

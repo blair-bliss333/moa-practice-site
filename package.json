@@ -1,15 +1,19 @@
 {
   "name": "moa-practice-site",
   "private": true,
-  "description": "Checks that run on every pull request before anything reaches the live practice site.",
+  "type": "module",
+  "description": "The MOA practice site: Eleventy builds it into _site, and these checks run on every pull request before anything reaches the live practice site.",
   "scripts": {
-    "test": "npm run test:html && npm run test:redirects && npm run test:pages",
-    "test:html": "html-validate \"**/*.html\"",
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "test": "npm run build && npm run test:html && npm run test:redirects && npm run test:pages",
+    "test:html": "html-validate \"_site/**/*.html\"",
     "test:redirects": "node tests/check-redirects.mjs",
     "test:pages": "playwright test",
     "test:live": "cross-env BASE_URL=https://moa-practice-site.netlify.app CHECK_EXTERNAL=1 playwright test"
   },
   "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
     "@axe-core/playwright": "^4.10.0",
     "@playwright/test": "^1.50.0",
     "cross-env": "^7.0.3",
