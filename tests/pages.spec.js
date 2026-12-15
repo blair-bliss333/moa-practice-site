@@ -78,6 +78,7 @@ for (const page of PAGES) {
 
       const broken = [];
       const seen = new Set();
+      const toCheck = [];
       for (const item of found) {
         if (/^(mailto:|tel:|javascript:)/i.test(item.raw)) continue;
         const url = new URL(item.url);
@@ -93,15 +94,27 @@ for (const page of PAGES) {
         seen.add(key);
         const internal = url.origin === origin;
         if (!internal && !CHECK_EXTERNAL) continue;
+        toCheck.push({ item, key, internal });
+      }
+
+      // Pages like /videos/ link to 100+ outside films. Checking them one by one ran past the
+      // 30-second test limit (the Dec 15 2026 weekly failure), so give the outside-link run more
+      // time and check several links at once.
+      if (CHECK_EXTERNAL) test.setTimeout(Math.max(60_000, toCheck.length * 3_000));
+      const statusOf = async key => (await request.get(key, { timeout: 20_000, maxRedirects: 5 })).status();
+      const checkOne = async ({ item, key, internal }) => {
         try {
-          const res = await request.get(key, { timeout: 20_000, maxRedirects: 5 });
+          let status = await statusOf(key);
+          // MOA's old WordPress site sometimes answers one request with a passing 5xx; ask once more.
+          if (!internal && status >= 500) status = await statusOf(key);
           // Some outside sites refuse automated visitors; only a clear "not found" or server error counts.
-          const bad = internal ? res.status() >= 400 : [404, 410].includes(res.status()) || res.status() >= 500;
-          if (bad) broken.push(`${item.kind} ${item.raw} → ${res.status()}`);
+          const bad = internal ? status >= 400 : [404, 410].includes(status) || status >= 500;
+          if (bad) broken.push(`${item.kind} ${item.raw} → ${status}`);
         } catch (err) {
           if (internal) broken.push(`${item.kind} ${item.raw} → ${err.message.split("\n")[0]}`);
         }
-      }
+      };
+      for (let i = 0; i < toCheck.length; i += 8) await Promise.all(toCheck.slice(i, i + 8).map(checkOne));
       expect(broken, `Broken on ${page}:\n` + broken.join("\n")).toEqual([]);
     });
   });
